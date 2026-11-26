@@ -16,5 +16,6 @@
       `(/ 1 ,value)))
 
 (define-modify-macro divf (&optional divisor) divf-internal
-  "Divide place by DIVISOR.  If DIVISOR is not given, divide by 1.")
+  "Divide place by DIVISOR.  If DIVISOR is not given, or is NIL,
+store the reciprocal of place, (/ 1 place), instead.")
 

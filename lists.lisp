@@ -48,7 +48,18 @@
 
 (defun plistp (value &key (allow-symbol-keys nil))
   "Returns VALUE if it is a properly formed PLIST, NIL otherwise.
-If ALLOW-SYMBOL-KEYS is not nil, keys may be either symbols or keywords"
+If ALLOW-SYMBOL-KEYS is not nil, keys may be either symbols or keywords.
+
+A properly formed plist is a list of alternating keys and values, so it has an
+even number of elements.  By default every key must be a keyword.  The empty
+list is a plist, but for it the result is NIL, as it is for a value that is not
+a plist.
+
+@param value The object to test.
+@param allow-symbol-keys If true, any symbol is accepted as a key.  If NIL, the
+  default, only keywords are.
+@return VALUE if it is a plist, otherwise NIL.
+@see plist plist-keys plist-values"
   (when (listp value)
     (loop :for rest :on value :by #'cddr
 	  :unless (and (if allow-symbol-keys

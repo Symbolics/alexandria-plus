@@ -10,11 +10,15 @@ Note: DELETE-IF makes no guarantee of being destructive, so you cannot rely on t
 
 (define-modify-macro delete-nth* (n)
   delete-nth
-  "Destructively modifies N, a SEQUENCE by removing the Nth item.
-Example:
-    LS-USER> (defparameter *v* #(a b c d))
-    *V*
-    LS-USER> (delete-nth* *v* 1)
-    #(A C D)
-    LS-USER> *v*
-    #(A C D)")
+  "Remove the Nth item from the sequence in PLACE and store the result in PLACE.
+
+PLACE is a place that holds a sequence.  As with `delete-nth`, the original
+sequence may or may not be modified, so use the new value of PLACE rather than
+the original sequence.
+
+@param n The index of the item to remove, counting from zero.  If N is equal to
+  the length of the sequence, nothing is removed.
+@return The new value of PLACE, the sequence without its Nth item.
+@signals type-error If PLACE does not hold a sequence.
+@signals error If N is negative or greater than the length of the sequence.
+@see delete-nth")
