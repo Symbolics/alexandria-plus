@@ -33,3 +33,10 @@
 				   (find-symbol* :alexandria+ ;test suite
 						 :alexandria+/tests) ;package
 				   :use-debugger nil))))
+
+(defsystem "alexandria+/examples"
+  :description "Documentation examples for the ALEXANDRIA+ library."
+  :license :MS-PL
+  :depends-on ("alexandria+" "cl-doc-core")
+  :pathname "examples/"
+  :components ((:file "examples")))
