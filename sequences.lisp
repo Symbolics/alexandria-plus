@@ -12,10 +12,10 @@ Note: DELETE-IF makes no guarantee of being destructive, so you cannot rely on t
   delete-nth
   "Remove the Nth item from the sequence in PLACE and store the result in PLACE.
 
-PLACE is a place that holds a sequence.  As with `delete-nth`, the original
-sequence may or may not be modified, so use the new value of PLACE rather than
-the original sequence.
+As with `delete-nth`, the original sequence may or may not be modified, so use
+the new value of PLACE rather than the original sequence.
 
+@param place A place that holds a sequence.
 @param n The index of the item to remove, counting from zero.  If N is equal to
   the length of the sequence, nothing is removed.
 @return The new value of PLACE, the sequence without its Nth item.
