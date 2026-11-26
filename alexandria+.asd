@@ -28,11 +28,17 @@
   :components ((:file "pkgdcl")
 	       (:file "tests"))
   :perform (test-op (o s)
-		    (let ((*print-pretty* t)) ;work around clunit issue #9
-		      (symbol-call :clunit :run-suite
-				   (find-symbol* :alexandria+ ;test suite
-						 :alexandria+/tests) ;package
-				   :use-debugger nil))))
+		    (let* ((*print-pretty* t) ;work around clunit issue #9
+			   (report (symbol-call :clunit :run-suite
+						(find-symbol* :alexandria+ ;test suite
+							      :alexandria+/tests) ;package
+						:use-debugger nil))
+			   (failed (symbol-call :clunit :failed report))
+			   (errors (symbol-call :clunit :errors report)))
+		      ;; RUN-SUITE returns its report whatever the outcome, so check it.
+		      (unless (and (zerop failed) (zerop errors))
+			(error "The ALEXANDRIA+ tests did not pass: ~D failed, ~D with errors."
+			       failed errors)))))
 
 (defsystem "alexandria+/examples"
   :description "Documentation examples for the ALEXANDRIA+ library."
