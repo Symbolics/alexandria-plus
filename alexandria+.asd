@@ -6,9 +6,9 @@
   :description "A conservative set of extensions to Alexandria utilities."
   :long-description "Utilities not in Alexandria, UIOP or OSICAT."
   :author "Steven Nunez <steve@symbolics.tech>"
-  :homepage "https://github.com/symbolics/alexandria+"
+  :homepage "https://github.com/Symbolics/alexandria-plus"
   :license :MS-PL
-  :version "1.2.3"
+  :version "1.2.4"
   :depends-on ("alexandria")
   :components ((:file "pkgdcl")
 	       (:file "lists")
