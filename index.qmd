@@ -1,0 +1,31 @@
+# About {.unnumbered}
+
+Alexandria+ is a slightly less conservative set of utilities, similar in spirit to
+[Alexandria](https://gitlab.common-lisp.net/alexandria/alexandria). It only adds
+functionality that is not already available in `UIOP`, `OSICAT` or `alexandria`, but is
+required for multiple projects.
+
+The source code is organised the same way as the `alexandria` source. For example, the
+alist and plist utilities are in `lists.lisp` in both `alexandria` and `alexandria+`.
+
+## Installation
+
+Clone the repository into a directory that ASDF knows about, then load the system:
+
+```sh
+cd ~/common-lisp/ &&
+git clone https://github.com/Symbolics/alexandria-plus.git
+```
+
+```lisp
+(asdf:clear-source-registry)
+(asdf:load-system :alexandria+)
+```
+
+## Reference
+
+The reference that follows is generated from the docstrings and the examples in the
+source. The examples are evaluated when the reference is built, and the results shown are
+the ones the code gave.
+
+Issues and requests: <https://github.com/Symbolics/alexandria-plus/issues>.

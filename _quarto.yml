@@ -1,0 +1,36 @@
+# The documentation of ALEXANDRIA+, published from docs/ by GitHub Pages
+# (https://symbolics.github.io/alexandria-plus/).
+#
+# To regenerate it, start a Lisp in this directory, load cl-doc and evaluate
+#
+#   (cl-doc:document-system :alexandria+ :render t)
+#
+# That writes the reference pages to reference/alexandria+/ (generated; not kept
+# in git) and then runs Quarto on this project, which replaces the contents of
+# docs/ with the site, alexandria+.epub and alexandria+.pdf.
+
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - .nojekyll
+
+book:
+  title: "Alexandria+"
+  subtitle: "A conservative set of extensions to Alexandria utilities"
+  author: "Steven Nunez"
+  output-file: "alexandria+"
+  repo-url: https://github.com/Symbolics/alexandria-plus
+  downloads: [pdf, epub]
+  chapters:
+    - index.qmd
+    - part: "Reference"
+      chapters:
+        - reference/alexandria+/index.qmd
+        - reference/alexandria+/alexandria_2b.qmd
+
+format:
+  html:
+    theme: cosmo
+  epub: default
+  typst: default
