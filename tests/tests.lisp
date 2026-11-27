@@ -155,43 +155,45 @@
 
 
 ;;; delete-nth
+;;; DELETE-NTH may modify its argument, so each test builds a fresh sequence:
+;;; a quoted constant would be changed for the next run.
 
 (deftest delete-nth-list-middle (delete-nth)
   "Remove an element from the middle of a list."
-  (assert-equal '(a c d) (delete-nth '(a b c d) 1)))
+  (assert-equal '(a c d) (delete-nth (list 'a 'b 'c 'd) 1)))
 
 (deftest delete-nth-list-first (delete-nth)
   "Remove the first element of a list."
-  (assert-equal '(b c d) (delete-nth '(a b c d) 0)))
+  (assert-equal '(b c d) (delete-nth (list 'a 'b 'c 'd) 0)))
 
 (deftest delete-nth-list-last (delete-nth)
   "Remove the last element of a list."
-  (assert-equal '(a b c) (delete-nth '(a b c d) 3)))
+  (assert-equal '(a b c) (delete-nth (list 'a 'b 'c 'd) 3)))
 
 (deftest delete-nth-list-singleton (delete-nth)
   "Removing the only element of a list yields NIL."
-  (assert-equal '() (delete-nth '(x) 0)))
+  (assert-equal '() (delete-nth (list 'x) 0)))
 
 (deftest delete-nth-vector-middle (delete-nth)
   "Remove an element from the middle of a vector."
-  (assert-equalp #(a c d) (delete-nth #(a b c d) 1)))
+  (assert-equalp #(a c d) (delete-nth (vector 'a 'b 'c 'd) 1)))
 
 (deftest delete-nth-vector-first (delete-nth)
   "Remove the first element of a vector."
-  (assert-equalp #(b c d) (delete-nth #(a b c d) 0)))
+  (assert-equalp #(b c d) (delete-nth (vector 'a 'b 'c 'd) 0)))
 
 (deftest delete-nth-vector-last (delete-nth)
   "Remove the last element of a vector."
-  (assert-equalp #(a b c) (delete-nth #(a b c d) 3)))
+  (assert-equalp #(a b c) (delete-nth (vector 'a 'b 'c 'd) 3)))
 
 (deftest delete-nth-vector-singleton (delete-nth)
   "Removing the only element of a vector yields an empty vector."
-  (assert-equalp #() (delete-nth #(x) 0)))
+  (assert-equalp #() (delete-nth (vector 'x) 0)))
 
 (deftest delete-nth-returns-sequence (delete-nth)
   "Return value is always a sequence."
-  (assert-true (typep (delete-nth '(1 2 3) 0) 'sequence))
-  (assert-true (typep (delete-nth #(1 2 3) 0) 'sequence)))
+  (assert-true (typep (delete-nth (list 1 2 3) 0) 'sequence))
+  (assert-true (typep (delete-nth (vector 1 2 3) 0) 'sequence)))
 
 (deftest delete-nth-type-error (delete-nth)
   "Non-sequence argument signals a type error."
