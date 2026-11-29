@@ -3,7 +3,7 @@
 #
 # To regenerate it, evaluate in any Lisp
 #
-#   (asdf:doc-system :alexandria+)
+#   (asdf:document :alexandria+)
 #
 # The system alexandria+/docs (see alexandria+.asd) says what that does: cl-doc
 # writes the reference pages to reference/alexandria+/ (generated; not kept in
