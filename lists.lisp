@@ -1,6 +1,7 @@
 ;;; -*- Mode: LISP; Syntax: Ansi-Common-Lisp; Base: 10; Package: ALEXANDRIA+ -*-
 ;;; Copyright (c) 2021 Symbolics Pte. Ltd. All rights reserved.
 (in-package #:alexandria+)
+(named-readtables:in-readtable pythonic-string-reader:pythonic-string-syntax)
 
 ;;; Utilities for working with a/p lists.
 
@@ -13,7 +14,7 @@
 (defvar *assoc-test* #'equal "Global equality test for assoc")
 
 (defun alistp (value)
-  "Returns T if VALUE is an ALIST."
+  """Returns T if VALUE is an ALIST."""
   (or (null value)
       (and (consp value)
            (mapl (lambda (tree)
@@ -25,7 +26,7 @@
            t)))
 
 (deftype alist ()
-  "Type designator for ALIST. Implemented as a SATISFIES type, hence not recommended for performance intensive use. Main usefullness as a type designator of the expected type in a TYPE-ERROR."
+  """Type designator for ALIST. Implemented as a SATISFIES type, hence not recommended for performance intensive use. Main usefullness as a type designator of the expected type in a TYPE-ERROR."""
   '(satisfies alistp))
 
 #+nil
@@ -35,11 +36,11 @@
   (cdr (assoc item alist :test test)))
 
 (defun alist-keys (alist)
-  "Returns a list of the keys in ALIST."
+  """Returns a list of the keys in ALIST."""
   (mapcar #'car alist))
 
 (defun alist-values (alist)
-  "Returns a list of the values in ALIST."
+  """Returns a list of the values in ALIST."""
   (mapcar #'cdr alist))
 
 
@@ -47,7 +48,7 @@
 ;;; plists
 
 (defun plistp (value &key (allow-symbol-keys nil))
-  "Returns VALUE if it is a properly formed PLIST, NIL otherwise.
+  """Returns VALUE if it is a properly formed PLIST, NIL otherwise.
 If ALLOW-SYMBOL-KEYS is not nil, keys may be either symbols or keywords.
 
 A properly formed plist is a list of alternating keys and values, so it has an
@@ -59,7 +60,17 @@ a plist.
 @param allow-symbol-keys If true, any symbol is accepted as a key.  If NIL, the
   default, only keywords are.
 @return VALUE if it is a plist, otherwise NIL.
-@see plist plist-keys plist-values"
+@see plist plist-keys plist-values
+@examples
+  ((plistp '(:a 1 :b 2)) => (:a 1 :b 2))
+  (:caption "Keys must be keywords unless symbols are allowed"
+   ((plistp '(a 1)) => nil)
+   ((plistp '(a 1) :allow-symbol-keys t) => (a 1)))
+  (:caption "Every key needs a value"
+   ((plistp '(:a 1 :b)) => nil))
+  (:caption "The empty list gives NIL, as does anything that is not a plist"
+   ((plistp nil) => nil)
+   ((plistp 5) => nil))"""
   (when (listp value)
     (loop :for rest :on value :by #'cddr
 	  :unless (and (if allow-symbol-keys
@@ -70,11 +81,11 @@ a plist.
 	  :finally (return value))))
 
 (deftype plist ()
-  "Type designator for PLIST. Implemented as a SATISFIES type, hence not recommended for performance intensive use. Main usefullness as a type designator of the expected type in a TYPE-ERROR."
+  """Type designator for PLIST. Implemented as a SATISFIES type, hence not recommended for performance intensive use. Main usefullness as a type designator of the expected type in a TYPE-ERROR."""
   '(satisfies plistp))
 
 (defun plist-keys (plist)
-  "Return the keys of PLIST"
+  """Return the keys of PLIST"""
   (when (not (plistp plist))
     (error "~S is not a plist, it is a ~S" plist (type-of plist)))
   (let (keys)
@@ -83,7 +94,7 @@ a plist.
     (reverse keys)))
 
 (defun plist-values (plist)
-  "Return the values of PLIST"
+  """Return the values of PLIST"""
   (when (not (plistp plist))
     (error "~S is not a plist, it is a ~S" plist (type-of plist)))
   (let (vals)

@@ -14,7 +14,7 @@
   :homepage "https://github.com/Symbolics/alexandria-plus"
   :license :MS-PL
   :version "1.2.4"
-  :depends-on ("alexandria")
+  :depends-on ("alexandria" "named-readtables" "pythonic-string-reader")
   :components ((:file "pkgdcl")
 	       (:file "lists")
 	       (:file "types")
@@ -46,17 +46,10 @@
 			(error "The ALEXANDRIA+ tests did not pass: ~D failed, ~D with errors."
 			       failed errors)))))
 
-(defsystem "alexandria+/examples"
-  :description "Documentation examples for the ALEXANDRIA+ library."
-  :license :MS-PL
-  :depends-on ("alexandria+" "cl-doc-core")
-  :pathname "examples/"
-  :components ((:file "examples")))
-
 (defsystem "alexandria+/docs"
   :description "The documentation of the ALEXANDRIA+ library, written to docs/."
   :license :MS-PL
-  :depends-on ("alexandria+" "alexandria+/examples" "cl-doc")
+  :depends-on ("alexandria+" "cl-doc")
   :perform (doc-op (o s)
 		   ;; Writes the reference pages to reference/alexandria+/ and has Quarto
 		   ;; render the project (see _quarto.yml) into docs/.

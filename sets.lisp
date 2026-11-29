@@ -2,6 +2,7 @@
 ;;; Copyright (c) 2024-2025 by Symbolics Pte. Ltd. All rights reserved.
 ;;; SPDX-License-identifier: MS-PL
 (in-package #:alexandria+)
+(named-readtables:in-readtable pythonic-string-reader:pythonic-string-syntax)
 
 ;;; Implement set operations on both lists and sequences
 
@@ -61,7 +62,7 @@
 
 (defun set-difference* (seq1 seq2 &key key
                              (test #'eql testp) (test-not nil notp))
-  "Return the elements of SEQ1 which are not in SEQ2.
+  """Return the elements of SEQ1 which are not in SEQ2.
 
 SEQ1 and SEQ2 must be of the same class, as given by `class-of`: two lists, two
 simple vectors, and so on.  The empty list and a non-empty list are of different
@@ -83,7 +84,17 @@ them.  The order of SEQ1 is kept, and so are any duplicates.
   vector has element type T and a fill pointer, even when SEQ1 is a string.
 @signals error If SEQ1 and SEQ2 are not of the same class, or if both TEST and
   TEST-NOT are supplied.
-@see set-difference"
+@see set-difference
+@examples
+  (:caption "Lists and vectors"
+   ((set-difference* '(1 2 3 4) '(2 4)) => (1 3))
+   ((set-difference* #(1 2 3 4) #(2 4)) => #(1 3)))
+  (:caption "Comparing by a key"
+   ((set-difference* '(1 2 3) '(-2) :key #'abs) => (1 3)))
+  (:caption "Comparing with a test"
+   ((set-difference* '("a" "b") '("A") :test #'string-equal) => ("b")))
+  (:caption "Sequences of different types are an error"
+   ((set-difference* '(1 2) #(1)) :signals error))"""
   ;; Do they really need to be of the same type?
   (unless (equalp (class-of seq1) (class-of seq2)) ;type-of is too specific
     (error "SEQ1 and SEQ2 must both be of the same type."))
