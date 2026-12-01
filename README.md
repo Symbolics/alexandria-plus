@@ -29,7 +29,7 @@ Alexandria+ is a slightly less conservative set of utilities, similar in spirit 
     ·
     <a href="https://github.com/Symbolics/alexandria-plus/issues">Request Feature</a>
     ·
-    <a href="https://lisp-stat.github.io/data-frame/">Reference Manual</a>
+    <a href="https://symbolics.github.io/alexandria-plus/reference/alexandria%2B/">Reference Manual</a>
   </p>
 </p>
 
@@ -49,12 +49,11 @@ Alexandria+ is a slightly less conservative set of utilities, similar in spirit 
       <a href="#getting-started">Getting Started</a>
       <ul>
         <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
+        <li><a href="#github">Github</a></li>
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
-	<li><a href="#resources">Resources</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -87,7 +86,7 @@ We generally follow two of the three guiding principles of Alexandria:
    conforming implementation: implementation bugs are not considered
    portability issues.~~
 
-Manpower does not permit testing on all Lisp implementations, so we target Genera, SBCL and CCL.
+Manpower does not permit testing on all Lisp implementations, so we target SBCL and CCL.
 
 
 An additional guiding principal is that we only add functionality that is not already available in `UIOP`, `OSICAT` or `alexandria`, but required for multiple projects that we work on.
@@ -101,7 +100,11 @@ Other utilities libraries include:
 
 ### Built With
 
-* No dependencies
+* [alexandria](https://gitlab.common-lisp.net/alexandria/alexandria)
+* [named-readtables](https://github.com/melisgl/named-readtables)
+* [pythonic-string-reader](https://github.com/smithzvk/pythonic-string-reader)
+
+All are available from [Quicklisp](https://www.quicklisp.org/).
 
 <!-- GETTING STARTED -->
 ## Getting Started
@@ -111,7 +114,7 @@ To get a local copy up and running follow these steps:
 ### Prerequisites
 
 An ANSI Common Lisp implementation. Developed and tested with
-[SBCL](https://www.sbcl.org/), Genera and [CCL](https://github.com/Clozure/ccl).
+[SBCL](https://www.sbcl.org/) and [CCL](https://github.com/Clozure/ccl).
 
 ### Github
 
@@ -143,9 +146,6 @@ For more examples, please refer to the [Documentation](https://Symbolics.github.
 ## Roadmap
 
 See the [open issues](https://github.com/Symbolics/alexandria-plus/issues) for a list of proposed features (and known issues).
-
-## Resources
-
 
 <!-- CONTRIBUTING -->
 ## Contributing
