@@ -1,14 +1,17 @@
 # The documentation of ALEXANDRIA+, published from docs/ by GitHub Pages
 # (https://symbolics.github.io/alexandria-plus/).
 #
-# To regenerate it, evaluate in any Lisp
+# To regenerate it, evaluate in any Lisp that can find cl-doc
 #
-#   (asdf:document :alexandria+)
+#   (asdf:load-system :alexandria+)
+#   (asdf:operate "doc-op" :alexandria+)
 #
-# The system alexandria+/docs (see alexandria+.asd) says what that does: cl-doc
-# writes the reference pages to reference/alexandria+/ (generated; not kept in
-# git) and then runs Quarto on this project, which replaces the contents of docs/
-# with the site, alexandria+.epub and alexandria+.pdf.
+# or, with cl-doc's system asdf-doc-op loaded first, (asdf:document :alexandria+).
+#
+# The DOC-OP of alexandria+ (see alexandria+.asd) says what that does: cl-doc writes
+# the reference pages to reference/alexandria+/ (generated; not kept in git) and then
+# runs Quarto on this project, which replaces the contents of docs/ with the site,
+# alexandria+.epub and alexandria+.pdf.
 
 project:
   type: book

@@ -2,10 +2,10 @@
 ;;; Copyright (c) 2021-2024,2026 by Symbolics Pte. Ltd. All rights reserved.
 ;;; SPDX-License-identifier: MS-PL
 
-;;; ASDF has no DOC-OP yet.  Until it does, the stand-in system ASDF-DOC-OP defines it.
-;;; It must be loaded before the forms below are read.
-(unless (find-symbol (string '#:doc-op) '#:asdf)
-  (asdf:load-system "asdf-doc-op"))
+;;; ASDF has no DOC-OP yet.  Until it does, doc-op.lisp defines it.  It must be loaded
+;;; before the forms below are read.
+(unless (find-class (find-symbol* '#:doc-op '#:asdf nil) nil)
+  (load (subpathname (or *load-truename* (current-lisp-file-pathname)) "doc-op.lisp")))
 
 (defsystem "alexandria+"
   :description "A conservative set of extensions to Alexandria utilities."
@@ -24,7 +24,15 @@
 	       (:file "control-flow")
 	       (:file "sets"))
   :in-order-to ((test-op (test-op :alexandria+/tests))
-		(doc-op (doc-op :alexandria+/docs))))
+		;; Only DOC-OP needs cl-doc; loading and testing do not.
+		(doc-op (load-op "cl-doc")))
+  ;; Writes the reference pages to reference/alexandria+/ and has Quarto render the
+  ;; project (see _quarto.yml) into docs/.
+  :perform (doc-op (o s)
+		   (symbol-call :cl-doc :document-system "alexandria+"
+				:output (system-relative-pathname
+					 "alexandria+" "reference/alexandria+/")
+				:render t)))
 
 (defsystem "alexandria+/tests"
   :description "Unit tests for the ALEXANDRIA+ library."
@@ -45,15 +53,3 @@
 		      (unless (and (zerop failed) (zerop errors))
 			(error "The ALEXANDRIA+ tests did not pass: ~D failed, ~D with errors."
 			       failed errors)))))
-
-(defsystem "alexandria+/docs"
-  :description "The documentation of the ALEXANDRIA+ library, written to docs/."
-  :license :MS-PL
-  :depends-on ("alexandria+" "cl-doc")
-  :perform (doc-op (o s)
-		   ;; Writes the reference pages to reference/alexandria+/ and has Quarto
-		   ;; render the project (see _quarto.yml) into docs/.
-		   (symbol-call :cl-doc :document-system "alexandria+"
-				:output (system-relative-pathname
-					"alexandria+" "reference/alexandria+/")
-				:render t)))
